@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261208a" />
+  <link rel="stylesheet" href="style.css?v=20261208b" />
   <link rel="stylesheet" href="print.css" media="print" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -136,11 +136,12 @@
         <div class="hub-panel hub-msgs">
           <span class="from-kind">Messages intercepted from 2126</span>
           <div class="hub-msg-stack">
-            <figure class="hub-msg is-active"><img src="images/from-2126/msg-someone-pays-extra-for-food-grown-in-act.webp" alt="Message intercepted from 2126: Soil-grown vegetables cost six times the tower ones." width="720" height="900" loading="lazy" /></figure>
-            <figure class="hub-msg"><img src="images/from-2126/msg-what-people-keep-by-hand.webp" alt="Message intercepted from 2126: Only certified handwriters may witness a will." width="720" height="900" loading="lazy" /></figure>
-            <figure class="hub-msg"><img src="images/from-2126/msg-solitude-and-the-loss-of-being-alone.webp" alt="Message intercepted from 2126: Work switches your lenses off for four quiet days." width="720" height="900" loading="lazy" /></figure>
-            <figure class="hub-msg"><img src="images/from-2126/msg-amortality.webp" alt="Message intercepted from 2126: Nobody ages unless they miss a renewal." width="720" height="900" loading="lazy" /></figure>
+            <figure class="hub-msg is-active"><button type="button" class="msg-open" data-back="images/from-2126/msg-someone-pays-extra-for-food-grown-in-act-2.webp" data-caption="In 2126, soil-grown vegetables cost six times the tower ones. Nearly everything people eat grows in sealed vertical towers inside the cities, fed by light and solution. The few licensed soil farms harvest once a season and ship with the earth still on." aria-label="Read the message: Soil-grown vegetables cost six times the tower ones."><img src="images/from-2126/msg-someone-pays-extra-for-food-grown-in-act.webp" alt="Message intercepted from 2126: Soil-grown vegetables cost six times the tower ones." width="720" height="900" loading="lazy" /></button></figure>
+            <figure class="hub-msg"><button type="button" class="msg-open" data-back="images/from-2126/msg-what-people-keep-by-hand-2.webp" data-caption="In 2126, only certified handwriters may witness a will. Most people stop writing by hand after primary school, so the exam is sat at the notary office twice a year by the few who keep practising, since a witness&#x27;s hand is the one mark no system can quietly reproduce." aria-label="Read the message: Only certified handwriters may witness a will."><img src="images/from-2126/msg-what-people-keep-by-hand.webp" alt="Message intercepted from 2126: Only certified handwriters may witness a will." width="720" height="900" loading="lazy" /></button></figure>
+            <figure class="hub-msg"><button type="button" class="msg-open" data-back="images/from-2126/msg-solitude-and-the-loss-of-being-alone-2.webp" data-caption="In 2126, work switches your lenses off for four quiet days. Employers must give every worker screen-free days each year, and the eye lenses are shut down remotely from the office end, so nobody can switch them back on early. Households tend to plan around each other&#x27;s dates." aria-label="Read the message: Work switches your lenses off for four quiet days."><img src="images/from-2126/msg-solitude-and-the-loss-of-being-alone.webp" alt="Message intercepted from 2126: Work switches your lenses off for four quiet days." width="720" height="900" loading="lazy" /></button></figure>
+            <figure class="hub-msg"><button type="button" class="msg-open" data-back="images/from-2126/msg-amortality-2.webp" data-caption="In 2126, nobody ages unless they miss a renewal. The treatment is a short clinic visit every few years, and lapses are common enough that most clinics keep evening slots for them." aria-label="Read the message: Nobody ages unless they miss a renewal."><img src="images/from-2126/msg-amortality.webp" alt="Message intercepted from 2126: Nobody ages unless they miss a renewal." width="720" height="900" loading="lazy" /></button></figure>
           </div>
+          <span class="from-more">Read the messages →</span>
         </div>
       </div>
 
@@ -148,11 +149,21 @@
   </section>
 
   <!-- FOOTER -->
+  <dialog class="lightbox msgbox" aria-label="Message intercepted from 2126">
+    <button class="lightbox-close" type="button" aria-label="Close">×</button>
+    <button class="lightbox-prev" type="button" aria-label="Previous message">←</button>
+    <button class="lightbox-next" type="button" aria-label="Next message">→</button>
+    <figure class="msgbox-figure">
+      <div class="msgbox-pair"><img class="msgbox-front" src="" alt="" /><img class="msgbox-back" src="" alt="The message itself" /></div>
+      <figcaption class="lightbox-caption msgbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
   <footer class="footer">
     <span class="footer-left">TIMESCAPING</span>
     <span class="footer-right"><a href="https://tally.so/r/XxOPgj?source=footer" class="footer-link" target="_blank" rel="noopener">Stay in the loop</a> · <a href="from-2126.html" class="footer-link">From 2126</a> · <a href="about.html" class="footer-link">About</a> · <a href="organisations.html" class="footer-link">For organisations</a> · Rotterdam · cristian@timescaping.nl · Sessions in English</span>
   </footer>
 
-  <script src="script.js?v=20261208a"></script>
+  <script src="script.js?v=20261208b"></script>
 </body>
 </html>

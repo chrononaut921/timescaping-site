@@ -250,7 +250,8 @@ requestAnimationFrame(() => {
     panel.addEventListener('mouseleave', () => { paused = false; });
     setInterval(() => { if (!paused && !document.hidden) arts.next(); }, 5000);
   }
-  if (msgs && !still) setInterval(() => { if (!document.hidden) msgs.next(); }, 4500);
+  const box = document.querySelector('.msgbox');
+  if (msgs && !still) setInterval(() => { if (!document.hidden && !(box && box.open)) msgs.next(); }, 4500);
 })();
 
 // Session photo strip: arrow buttons scroll by most of a screen
@@ -300,4 +301,40 @@ requestAnimationFrame(() => {
     });
   });
   activate(0);
+})();
+
+// From 2126: open an intercepted message (headline card and the message itself)
+(function () {
+  const box = document.querySelector('.msgbox');
+  const btns = Array.from(document.querySelectorAll('.msg-open'));
+  if (!box || !btns.length || typeof box.showModal !== 'function') return;
+  const front = box.querySelector('.msgbox-front');
+  const back = box.querySelector('.msgbox-back');
+  const cap = box.querySelector('.msgbox-caption');
+  let index = 0, opener = null;
+  function render(i) {
+    index = (i + btns.length) % btns.length;
+    const b = btns[index], im = b.querySelector('img');
+    front.src = im.getAttribute('src'); front.alt = im.alt;
+    back.src = b.dataset.back;
+    cap.textContent = b.dataset.caption || '';
+  }
+  btns.forEach((b, i) => b.addEventListener('click', (e) => {
+    e.stopPropagation(); opener = b; render(i); box.showModal();
+    box.querySelector('.lightbox-close').focus();
+  }));
+  const panel = document.querySelector('.hub-msgs');
+  if (panel) panel.addEventListener('click', () => {
+    const active = btns.findIndex((b) => b.closest('.hub-msg').classList.contains('is-active'));
+    btns[active < 0 ? 0 : active].click();
+  });
+  box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
+  box.querySelector('.lightbox-prev').addEventListener('click', () => render(index - 1));
+  box.querySelector('.lightbox-next').addEventListener('click', () => render(index + 1));
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') render(index - 1);
+    if (e.key === 'ArrowRight') render(index + 1);
+  });
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('close', () => { if (opener) opener.focus(); });
 })();
