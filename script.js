@@ -227,10 +227,10 @@ requestAnimationFrame(() => {
 
 // From 2126 hub: a different object and message on each visit; objects change slowly
 (function () {
-  function pick(sel) {
+  function pick(sel, first) {
     const items = Array.from(document.querySelectorAll(sel));
     if (items.length < 2) return null;
-    let current = Math.floor(Math.random() * items.length);
+    let current = first ? 0 : Math.floor(Math.random() * items.length);
     items.forEach((el, i) => el.classList.toggle('is-active', i === current));
     return {
       next() {
@@ -240,8 +240,8 @@ requestAnimationFrame(() => {
       }
     };
   }
-  const arts = pick('.hub-art-item');
-  pick('.hub-disp');
+  const arts = pick('.hub-art-item', true);
+  const msgs = pick('.hub-msg', true);
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const panel = document.querySelector('.hub-art');
   if (arts && !still && panel) {
@@ -250,6 +250,7 @@ requestAnimationFrame(() => {
     panel.addEventListener('mouseleave', () => { paused = false; });
     setInterval(() => { if (!paused && !document.hidden) arts.next(); }, 5000);
   }
+  if (msgs && !still) setInterval(() => { if (!document.hidden) msgs.next(); }, 4500);
 })();
 
 // Session photo strip: arrow buttons scroll by most of a screen

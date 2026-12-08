@@ -2130,3 +2130,13 @@ section[id], [id="take-part"], [id="from-2126"] { scroll-margin-top: 72px; }
 .org-brings-sec { background: var(--light-alt); }
 .org-brings-sec .section-inner { padding-left: 60px; padding-right: 60px; }
 @media (max-width: 900px) { .org-brings-sec .section-inner { padding-left: 24px; padding-right: 24px; } }
+
+/* From 2126: messages intercepted panel */
+.hub-msgs { background: #121212; color: #d9d6cf; cursor: default; }
+.hub-msgs:hover { transform: none; }
+.hub-msgs .from-kind { color: #8a8478; }
+.hub-msg-stack { display: grid; margin-top: 14px; }
+.hub-msg { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
+.hub-msg.is-active { opacity: 1; visibility: visible; transition: opacity 0.6s ease, visibility 0s; }
+.hub-msg img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .hub-msg { transition: none; } }
