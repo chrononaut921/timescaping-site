@@ -2154,3 +2154,6 @@ section[id], [id="take-part"], [id="from-2126"] { scroll-margin-top: 72px; }
   .msgbox-pair img { max-height: none; }
   .msgbox-figure { max-width: 88vw; }
 }
+
+.about-body p a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.about-body p a:hover { color: var(--white); }
